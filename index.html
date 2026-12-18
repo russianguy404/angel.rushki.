@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>˚₊‧꒰ა angki's sanctuary ໒꒱ ‧₊˚</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(180deg, #e8eaed 0%, #f7f4f6 50%, #fceef3 100%);
+      background-attachment: fixed;
+      font-family: "Courier New", Courier, monospace;
+      color: #6e6a6f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+
+    .angel-card {
+      background-color: #ffffff;
+      border: 2px solid #dcd9de;
+      outline: 3px dashed #f5c6d6;
+      outline-offset: -8px;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 480px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(180, 175, 185, 0.35);
+    }
+
+    .wings {
+      font-size: 18px;
+      color: #b8b4bd;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 22px;
+      color: #8c7a84;
+      font-weight: normal;
+      margin: 4px 0 8px 0;
+      text-shadow: 0 0 8px rgba(245, 198, 214, 0.8);
+    }
+
+    .status-pill {
+      display: inline-block;
+      background-color: #f7e6ec;
+      border: 1px solid #eccad6;
+      color: #9e7b89;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    .moodboard {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .moodboard img {
+      width: 100%;
+      height: 95px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid #f2dce4;
+      filter: contrast(92%) brightness(103%);
+      transition: transform 0.25s ease;
+    }
+
+    .moodboard img:hover {
+      transform: scale(1.04);
+    }
+
+    .id-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .id-tag {
+      background-color: #f2eff2;
+      border: 1px dashed #d5ccd4;
+      color: #7d6b74;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+    }
+
+    .bio-box {
+      background-color: #faf8f9;
+      border: 1px dotted #c9c3cc;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #78737a;
+    }
+
+    .care-box {
+      background-color: #fff9fb;
+      border: 1px dashed #eccad6;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .care-title {
+      font-size: 12px;
+      color: #9e7b89;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cute-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #fae6ed 100%);
+      border: 1px solid #e3cdd5;
+      color: #7d6b74;
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .cute-btn:hover {
+      background: #f7dce6;
+      transform: translateY(-2px);
+    }
+
+    .cute-btn:active {
+      transform: scale(0.95);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      background: linear-gradient(90deg, #f2eff2 0%, #fae6ed 50%, #f2eff2 100%);
+      border: 1px solid #e3cdd5;
+      color: #7d6b74;
+      padding: 10px 8px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: #f7dce6;
+      transform: translateY(-2px);
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    .back-btn {
+      background: #f2eff2;
+      border: 1px dashed #c9c3cc;
+      margin-top: 12px;
+    }
+
+    .delivery-log {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #a66c82;
+      min-height: 18px;
+      font-weight: bold;
+    }
+
+    .counter-strip {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #9c8f96;
+    }
+
+    /* Real CSS Angel Stickman */
+    .stickman-stage {
+      background: linear-gradient(180deg, #f7f6f8 0%, #fff5f8 100%);
+      border: 2px dotted #d9ced6;
+      border-radius: 16px;
+      padding: 16px 12px;
+      margin-bottom: 12px;
+    }
+
+    .pet-speech {
+      background-color: #ffffff;
+      border: 1px solid #eccad6;
+      border-radius: 14px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: #8c7a84;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .cherub-wrap {
+      position: relative;
+      width: 140px;
+      height: 135px;
+      margin: 0 auto 8px auto;
+      animation: floatBob 2.4s ease-in-out infinite;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .cherub-halo {
+      width: 38px;
+      height: 10px;
+      border: 2.5px solid #f4c4d4;
+      border-radius: 50%;
+      margin: 0 auto 4px auto;
+      box-shadow: 0 0 8px rgba(245, 198, 214, 0.95);
+    }
+
+    .cherub-head {
+      width: 44px;
+      height: 44px;
+      background: #ffffff;
+      border: 2.5px solid #8c7a84;
+      border-radius: 50%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: #8c7a84;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cherub-wing-left, .cherub-wing-right {
+      position: absolute;
+      top: 48px;
+      width: 34px;
+      height: 22px;
+      background: #ffffff;
+      border: 2px solid #d5ccd4;
+      border-radius: 50% 50% 10% 50%;
+      z-index: 1;
+    }
+
+    .cherub-wing-left {
+      left: 16px;
+      transform: rotate(-18deg);
+    }
+
+    .cherub-wing-right {
+      right: 16px;
+      border-radius: 50% 50% 50% 10%;
+      transform: rotate(18deg);
+    }
+
+    .cherub-body {
+      width: 3px;
+      height: 34px;
+      background: #8c7a84;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .cherub-arm-left, .cherub-arm-right {
+      position: absolute;
+      top: 8px;
+      width: 24px;
+      height: 3px;
+      background: #8c7a84;
+      border-radius: 2px;
+    }
+
+    .cherub-arm-left {
+      right: 2px;
+      transform: rotate(-28deg);
+      transform-origin: right center;
+    }
+
+    .cherub-arm-right {
+      left: 2px;
+      transform: rotate(28deg);
+      transform-origin: left center;
+    }
+
+    .cherub-legs {
+      position: relative;
+      width: 30px;
+      height: 28px;
+      margin: 0 auto;
+    }
+
+    .cherub-leg-left, .cherub-leg-right {
+      position: absolute;
+      top: 0;
+      width: 3px;
+      height: 26px;
+      background: #8c7a84;
+      border-radius: 2px;
+    }
+
+    .cherub-leg-left {
+      left: 13px;
+      transform: rotate(22deg);
+      transform-origin: top center;
+    }
+
+    .cherub-leg-right {
+      right: 13px;
+      transform: rotate(-22deg);
+      transform-origin: top center;
+    }
+
+    .cherub-prop {
+      position: absolute;
+      right: 14px;
+      top: 62px;
+      font-size: 18px;
+    }
+
+    .pet-stats {
+      font-size: 11px;
+      color: #9e7b89;
+      margin: 6px 0 10px 0;
+    }
+
+    /* Mini Game Arena */
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: bold;
+      color: #8c7a84;
+      margin-bottom: 8px;
+    }
+
+    .game-arena {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      background: #f7f4f8;
+      border: 2px dashed #eccad6;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+
+    .falling-item {
+      position: absolute;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Music Box Styling */
+    .playlist-note {
+      background-color: #fff8fb;
+      border: 1px dotted #e3cdd5;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: #8c7a84;
+      line-height: 1.5;
+    }
+
+    .player-label {
+      font-size: 12px;
+      color: #9e7b89;
+      margin: 8px 0 5px 0;
+      font-weight: bold;
+    }
+
+    .player-frame {
+      border: 2px dashed #f5c6d6;
+      border-radius: 16px;
+      padding: 8px;
+      background-color: #fffbfc;
+      margin-bottom: 14px;
+    }
+
+    .player-frame.angel-border {
+      border-color: #c9c3cc;
+      background-color: #f7f6f8;
+    }
+
+    .player-frame iframe {
+      width: 100%;
+      height: 185px;
+      border: none;
+      border-radius: 10px;
+    }
+
+    /* Forms & Diary */
+    .cute-input, .cute-textarea, .cute-select {
+      width: 100%;
+      background-color: #ffffff;
+      border: 1px dashed #d5ccd4;
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      color: #6e6a6f;
+    }
+
+    .diary-entry {
+      text-align: left;
+      background-color: #fffbfc;
+      border-left: 3px solid #f5c6d6;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-radius: 0 10px 10px 0;
+      font-size: 12px;
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .footer-deco {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #b5aeb8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="angel-card">
+    <div class="wings">⋆˙⟡ ꒰ა ♡ ໒꒱ ⟡˙⋆</div>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div id="home" class="page-section active">
+      <h1>angki's sanctuary</h1>
+      <div class="status-pill">☁ foggy skies & sweet things 🍥</div>
+
+      <div class="moodboard">
+        <img src="Lightjapan.jpg" alt="Cute photo 1">
+        <img src="Angeloc.png" alt="Cute photo 2">
+        <img src="Japanese.jpg" alt="Cute photo 3">
+      </div>
+
+      <div class="id-strip">
+        <span class="id-tag">♡ name: angki</span>
+        <span class="id-tag">꒰ა they/them</span>
+        <span class="id-tag">❄ from russia</span>
+      </div>
+
+      <div class="bio-box">
+        ₊˚⊹ ♡ <strong>about me</strong> ♡ ⊹˚₊<br>
+        I'm just an ordinary pansexual person who loves all things cute, cozy, and slightly chaotic. Whether I'm daydreaming, listening to my favorite songs, or rambling about random hyperfixations, I'm just glad you stopped by! ꒰ა ♡ ໒꒱
+      </div>
+
+      <!-- AFFECTION BUTTONS -->
+      <div class="care-box">
+        <div class="care-title">˗ˏˋ ♡ send love to angki ♡ ˎˊ˗</div>
+        <div class="btn-row">
+          <button type="button" class="cute-btn" onclick="sendAffection('hug')">🧸 virtual hug</button>
+          <button type="button" class="cute-btn" onclick="sendAffection('highfive')">🙌 high five</button>
+          <button type="button" class="cute-btn" onclick="sendAffection('kiss')">💋 forehead kiss</button>
+        </div>
+        <div id="delivery-status" class="delivery-log">tap a button to send love to angki! ☁</div>
+        <div id="delivery-counts" class="counter-strip">
+          sent: 0 hugs • 0 high fives • 0 forehead kisses
+        </div>
+      </div>
+
+      <!-- NAVIGATION BUTTONS -->
+      <div class="nav-grid">
+        <button type="button" class="nav-btn" onclick="openTab('pet')">꒰ა little stickman ໒꒱</button>
+        <button type="button" class="nav-btn" onclick="openTab('minigame')">🎮 mini game 🎮</button>
+        <button type="button" class="nav-btn" onclick="openTab('feedback')">☁ feedback ☁</button>
+        <button type="button" class="nav-btn" onclick="openTab('diary')">✎ diary ✎</button>
+        <button type="button" class="nav-btn full-width" onclick="openTab('music')">♫ music box ♫</button>
+      </div>
+    </div>
+
+    <!-- ==================== REAL CSS ANGEL STICKMAN ==================== -->
+    <div id="pet" class="page-section">
+      <h1>꒰ა little cherub buddy ໒꒱</h1>
+      <div class="status-pill">☁ take care of angki's tiny stickman ☁</div>
+
+      <div class="stickman-stage">
+        <div id="pet-speech" class="pet-speech">hi!! i'm angki's tiny angel stickman ♡</div>
+
+        <div class="cherub-wrap">
+          <div class="cherub-halo"></div>
+          <div id="cherub-face" class="cherub-head">• ᴗ •</div>
+          <div class="cherub-wing-left"></div>
+          <div class="cherub-wing-right"></div>
+          <div class="cherub-body">
+            <div id="arm-l" class="cherub-arm-left"></div>
+            <div id="arm-r" class="cherub-arm-right"></div>
+          </div>
+          <div class="cherub-legs">
+            <div class="cherub-leg-left"></div>
+            <div class="cherub-leg-right"></div>
+          </div>
+          <div id="cherub-prop" class="cherub-prop">✨</div>
+        </div>
+
+        <div id="pet-stats" class="pet-stats">
+          tummy: 50% 🍓 • happiness: 60% ♡
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="cute-btn" onclick="carePet('feed')">🍓 feed</button>
+          <button type="button" class="cute-btn" onclick="carePet('pat')">🎀 headpat</button>
+          <button type="button" class="cute-btn" onclick="carePet('tea')">🍵 milk tea</button>
+          <button type="button" class="cute-btn" onclick="carePet('nap')">☁ nap</button>
+        </div>
+      </div>
+
+      <button type="button" class="nav-btn back-btn" onclick="openTab('home')">← back home</button>
+    </div>
+
+    <!-- ==================== MINI GAME ==================== -->
+    <div id="minigame" class="page-section">
+      <h1>🎮 catch the falling charms 🎮</h1>
+      <div class="status-pill">✧ tap the hearts & stars before they fall! ✧</div>
+
+      <div class="game-hud">
+        <span>score: <span id="game-score">0</span> ♡</span>
+        <span>time: <span id="game-time">15</span>s ☁</span>
+      </div>
+
+      <div id="game-arena" class="game-arena"></div>
+
+      <button type="button" id="start-game-btn" class="cute-btn" onclick="startMiniGame()">✨ start mini game ✨</button>
+      <div id="game-msg" class="delivery-log">press start to play!</div>
+
+      <button type="button" class="nav-btn back-btn" onclick="stopMiniGame(); openTab('home')">← back home</button>
+    </div>
+
+    <!-- ==================== FEEDBACK ==================== -->
+    <div id="feedback" class="page-section">
+      <h1>☁ feedback & wishes ☁</h1>
+      <div class="status-pill">✎ send a message straight to angki ✎</div>
+
+      <div class="care-box">
+        <select id="fb-vibe" class="cute-select">
+          <option value="🌸 super cute & cozy!">vibe: 🌸 super cute & cozy!</option>
+          <option value="꒰ა angelic perfection ໒꒱">vibe: ꒰ა angelic perfection ໒꒱</option>
+          <option value="💡 i have a cool idea!">vibe: 💡 i have a cool idea!</option>
+        </select>
+        <input type="text" id="fb-name" class="cute-input" placeholder="your nickname (optional) ♡">
+        <input type="text" id="fb-contact" class="cute-input" placeholder="email / discord / ig if you want a reply! (optional) 💌">
+        <textarea id="fb-text" class="cute-textarea" rows="3" placeholder="write your feedback or wish for angki... ☁"></textarea>
+        <button type="button" class="cute-btn" onclick="sendFeedback()">🎀 send to angki 🎀</button>
+        <div id="fb-status" class="delivery-log"></div>
+      </div>
+
+      <div id="fb-list"></div>
+
+      <button type="button" class="nav-btn back-btn" onclick="openTab('home')">← back home</button>
+    </div>
+
+    <!-- ==================== DIARY ==================== -->
+    <div id="diary" class="page-section">
+      <h1>✎ diary & thoughts ✎</h1>
+      <div class="status-pill">☁ quiet pages ☁</div>
+
+      <div class="diary-entry">
+        <strong>dec 14 • 2:30 am</strong><br>
+        started building my very own cozy corner on neocities tonight. foggy grey skies mixed with pastel pink lace feels just right. ☁♡
+      </div>
+
+      <div class="diary-entry">
+        <strong>dec 13 • late night</strong><br>
+        drinking something cold and listening to dreamy songs while collecting cute icons and angel wings.
+      </div>
+
+      <button type="button" class="nav-btn back-btn" onclick="openTab('home')">← back home</button>
+    </div>
+
+    <!-- ==================== MUSIC (BOTH PLAYLISTS) ==================== -->
+    <div id="music" class="page-section">
+      <h1>♫ music box ♫</h1>
+      <div class="status-pill">♪ pick a mood ♪</div>
+
+      <div class="playlist-note">
+        ♡ The video is a playlist not a single video, it will play in order! ♡
+      </div>
+
+      <div class="player-label">🍥 cutecore playlist 🍥</div>
+      <div class="player-frame">
+        <iframe id="yt-cute" title="Cutecore Playlist" allowfullscreen></iframe>
+      </div>
+
+      <div class="player-label">꒰ა angelcore playlist ໒꒱</div>
+      <div class="player-frame angel-border">
+        <iframe id="yt-angel" title="Angelcore Playlist" allowfullscreen></iframe>
+      </div>
+
+      <button type="button" class="nav-btn back-btn" onclick="openTab('home')">← back home</button>
+    </div>
+
+    <div class="footer-deco">‧₊˚ ⋅ 𓇼 ࣪ ִֶָ☾. ‧₊˚</div>
+  </div>
+
+  <script>
+    // Full Formspree endpoint URL
+    const DELIVERY_URL = "https://formspree.io";
+
+    // Full YouTube playlist embed URLs
+    const ytBase = "https://youtube.com";
+    document.getElementById("yt-cute").src = ytBase + "PLRZlY3yig5YQ";
+    document.getElementById("yt-angel").src = ytBase + "PLS1-fIyhe1lc";
+
+    function openTab(tabName) {
+      var pages = document.getElementsByClassName("page-section");
+      for (var i = 0; i < pages.length; i++) {
+        pages[i].classList.remove("active");
+      }
+      document.getElementById(tabName).classList.add("active");
+    }
+
+    function sendToFormspree(payloadObj) {
+      fetch(DELIVERY_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payloadObj)
+      }).catch(function() {});
+    }
+
+    // Affection Buttons
+    var hugs = 0;
+    var highfives = 0;
+    var kisses = 0;
+
+    function sendAffection(type) {
+      var status = document.getElementById("delivery-status");
+      if (type === "hug") {
+        hugs++;
+        status.innerText = "🧸✨ delivered a warm cozy hug to angki!";
+      } else if (type === "highfive") {
+        highfives++;
+        status.innerText = "🙌💫 high five delivered to angki! *slap!*";
+      } else if (type === "kiss") {
+        kisses++;
+        status.innerText = "💋🌸 gentle forehead kiss delivered to angki! ꒰ა ♡ ໒꒱";
+      }
+      document.getElementById("delivery-counts").innerText =
+        "sent: " + hugs + " hugs • 0 high fives • 0 forehead kisses".replace("0 high fives • 0 forehead kisses", highfives + " high fives • " + kisses + " forehead kisses");
+
+      sendToFormspree({
+        _subject: "New affection gift: " + type + "!",
+        type: "Affection Gift",
+        gift: type
+      });
+    }
+
+    // Real CSS Stickman Care
+    var tummy = 50;
+    var happiness = 60;
+
+    function carePet(action) {
+      var face = document.getElementById("cherub-face");
+      var speech = document.getElementById("pet-speech");
+      var prop = document.getElementById("cherub-prop");
+      var armL = document.getElementById("arm-l");
+      var armR = document.getElementById("arm-r");
+
+      if (action === "feed") {
+        tummy = Math.min(100, tummy + 15);
+        happiness = Math.min(100, happiness + 5);
+        speech.innerText = "nom nom!! sweet strawberry!! 🍓✨";
+        face.innerText = "ˆ ڡ ˆ";
+        prop.innerText = "🍓";
+        armL.style.transform = "rotate(25deg)";
+        armR.style.transform = "rotate(-25deg)";
+      } else if (action === "pat") {
+        happiness = Math.min(100, happiness + 15);
+        speech.innerText = "hehe~ angel wings fluttering!! ꒰ა ♡ ໒꒱";
+        face.innerText = "◡ ‿ ◡";
+        prop.innerText = "💖";
+        armL.style.transform = "rotate(40deg)";
+        armR.style.transform = "rotate(-40deg)";
+      } else if (action === "tea") {
+        tummy = Math.min(100, tummy + 10);
+        happiness = Math.min(100, happiness + 10);
+        speech.innerText = "sip sip... warm & cozy~ 🍵☁";
+        face.innerText = "• ◡ •";
+        prop.innerText = "🍵";
+        armL.style.transform = "rotate(-15deg)";
+        armR.style.transform = "rotate(-20deg)";
+      } else if (action === "nap") {
+        happiness = Math.min(100, happiness + 12);
+        speech.innerText = "zzz... dreaming on a pink cloud... ☁";
+        face.innerText = "－ ‿ －";
+        prop.innerText = "💤";
+        armL.style.transform = "rotate(-45deg)";
+        armR.style.transform = "rotate(45deg)";
+      }
+
+      document.getElementById("pet-stats").innerText =
+        "tummy: " + tummy + "% 🍓 • happiness: " + happiness + "% ♡";
+    }
+
+    // Mini Game
+    var gameScore = 0;
+    var gameTime = 15;
+    var spawnTimer = null;
+    var countdownTimer = null;
+
+    function startMiniGame() {
+      stopMiniGame();
+      var arena = document.getElementById("game-arena");
+      var msg = document.getElementById("game-msg");
+      var btn = document.getElementById("start-game-btn");
+
+      arena.innerHTML = "";
+      gameScore = 0;
+      gameTime = 15;
+      document.getElementById("game-score").innerText = gameScore;
+      document.getElementById("game-time").innerText = gameTime;
+      msg.innerText = "tap the falling hearts & stars! ♡";
+      btn.disabled = true;
+
+      var charms = ["💖", "⭐", "🍓", "🎀", "☁️", "🍥"];
+
+      spawnTimer = setInterval(function() {
+        var item = document.createElement("div");
+        item.className = "falling-item";
+        item.innerText = charms[Math.floor(Math.random() * charms.length)];
+        item.style.left = Math.floor(Math.random() * 80 + 5) + "%";
+        item.style.top = "-30px";
+        arena.appendChild(item);
+
+        var pos = -30;
+        var speed = Math.random() * 2 + 2;
+
+        var fall = setInterval(function() {
+          pos += speed;
+          item.style.top = pos + "px";
+          if (pos > 210) {
+            clearInterval(fall);
+            if (item.parentNode) item.parentNode.removeChild(item);
+          }
+        }, 20);
+
+        item.onclick = function() {
+          gameScore++;
+          document.getElementById("game-score").innerText = gameScore;
+          clearInterval(fall);
+          if (item.parentNode) item.parentNode.removeChild(item);
+        };
+      }, 600);
+
+      countdownTimer = setInterval(function() {
+        gameTime--;
+        document.getElementById("game-time").innerText = gameTime;
+        if (gameTime <= 0) {
+          stopMiniGame();
+          msg.innerText = "✨ time's up! you caught " + gameScore + " charms! ꒰ა ♡ ໒꒱";
+          btn.innerText = "✨ play again ✨";
+          btn.disabled = false;
+        }
+      }, 1000);
+    }
+
+    function stopMiniGame() {
+      clearInterval(spawnTimer);
+      clearInterval(countdownTimer);
+      document.getElementById("start-game-btn").disabled = false;
+    }
+
+    // Feedback Form
+    function sendFeedback() {
+      var vibe = document.getElementById("fb-vibe").value;
+      var name = document.getElementById("fb-name").value.trim() || "anonymous friend";
+      var contact = document.getElementById("fb-contact").value.trim() || "no reply contact left";
+      var text = document.getElementById("fb-text").value.trim();
+      var status = document.getElementById("fb-status");
+
+      if (!text) {
+        status.innerText = "☁ please write a little message first! ☁";
+        return;
+      }
+
+      var box = document.createElement("div");
+      box.className = "diary-entry";
+      box.innerHTML = "<strong>" + name + " (" + vibe + ")</strong><br>" + text.replace(/</g, "&lt;");
+      document.getElementById("fb-list").prepend(box);
+
+      sendToFormspree({
+        _subject: "New feedback for Angki from " + name + "!",
+        from: name,
+        vibe: vibe,
+        reply_to: contact,
+        message: text
+      });
+
+      status.innerText = "🎀 feedback delivered to angki! thank you ♡";
+      document.getElementById("fb-text").value = "";
+      document.getElementById("fb-contact").value = "";
+    }
+  </script>
+
+</body>
+</html>
